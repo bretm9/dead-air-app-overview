@@ -1,10 +1,10 @@
-# Dead Air — a CRT-terminal map tool for a horror tabletop RPG
+# Dead Air - a map and reference app for a horror tabletop RPG
 
-> A "tactical information system" companion app for a horror tabletop campaign: a pan/zoom hand-drawn town map with draggable markers, role-based access codes, a proximity-based fog-of-war that redacts classified intel behind animated static, live multiplayer sync, and proximity-crossfaded ambient audio — all wrapped in a convincing scanline-and-phosphor terminal.
+> A companion app for my horror tabletop campaign, styled as a CRT terminal. It includes a hand-drawn map, draggable markers, access codes, multiplayer sync, and ambient audio. Classified information appears through animated static as the party approaches its location.
 
-🔗 **Live app:** https://dead-air-app.vercel.app (access codes are handed out at the table — ask me for a demo code)
+**Live app:** https://dead-air-app.vercel.app (players receive access codes at the table; ask me for a demo code)
 
-This repo is an overview of a closed-source project. The source is private — I'm happy to walk through it in an interview.
+This repository describes the app. The source code is private.
 
 <p align="center">
   <img src="screenshots/admin-map.jpg" width="900" alt="Operator map view">
@@ -14,7 +14,7 @@ This repo is an overview of a closed-source project. The source is private — I
 
 ## Overview
 
-I run a homebrew *Kids on Bikes* campaign set in a fictional Pacific Northwest town in 1991 — Twin Peaks by way of *Control*. Players are investigators with government "data chips" that grant different clearance levels. Dead Air is the terminal they log into during sessions: the map, the personnel files, the classified documents — and, for the GM, the controls that decide what each player is allowed to see and when the static clears.
+I run a homebrew *Kids on Bikes* campaign set in a fictional Pacific Northwest town in 1991, inspired by *Twin Peaks* and *Control*. Players are investigators with government "data chips" that grant different clearance levels. They use Dead Air during sessions to view the map, personnel files, and classified documents. As the GM, I control what each player can see and which information is revealed as they move around town.
 
 ## Screenshots
 
@@ -37,14 +37,14 @@ I run a homebrew *Kids on Bikes* campaign set in a fictional Pacific Northwest t
 
 ## Features
 
-- **Role-based access** — each player's chip serial unlocks a clearance level (file access, personnel access, cartographic access, location intel, or full operator access); the UI, tabs, and data each role can see are derived from that access.
-- **Session rooms** — the GM creates a room with a generated code (`FOGGY-HARBOR-42` style) and players join it; state syncs live through Firebase Realtime Database. An **offline mode** runs the same UI with no sync.
-- **Map** — a hand-drawn town map with pan/zoom, draggable party and character markers, a registered-locations list, and a location-intel side panel; the GM can set the party's position and re-position characters and files.
-- **Fog of war** — classified text is hidden behind **animated canvas static** and only resolves when the party is close enough to the location that holds it.
-- **Files & people** — dossiers with redaction, discoverable documents, and personnel records that fill in as the investigation progresses.
-- **Ambient audio** — location-based ambience that crossfades by proximity.
-- **Import/export** — the whole session state as JSON, for backups and prep between sessions.
-- **Mobile layout** — a collapsible info panel so the map stays usable on a phone at the table.
+- **Role-based access:** Each player's chip serial sets their access to files, personnel, maps, and location information. Operators have full access. Tabs and visible data depend on those permissions.
+- **Session rooms:** The GM creates a room with a generated code such as `FOGGY-HARBOR-42`. Players join with the code, and Firebase Realtime Database syncs the session. An offline mode uses local state.
+- **Map:** A hand-drawn town map with pan and zoom, draggable markers, a location list, and an information panel. The GM can move the party, characters, and files.
+- **Fog of war:** Animated canvas static covers classified text until the party is close enough to its location.
+- **Files and people:** Redacted dossiers, discoverable documents, and personnel records that fill in during the investigation.
+- **Ambient audio:** Location-based sounds crossfade as the party moves.
+- **Import/export:** Save and load the session as JSON for backups and preparation between games.
+- **Mobile layout:** The information panel collapses to leave more space for the map.
 
 ## Technologies
 
@@ -52,18 +52,18 @@ React · TypeScript · Vite · Tailwind CSS · Canvas 2D · Firebase Realtime Da
 
 ## Engineering notes
 
-- **The static is the product.** The redaction effect is a canvas noise field animated per frame over the hidden text; it had to look like a dying CRT, stay cheap enough for a phone, and resolve smoothly as proximity changes.
-- **One state, many clearances.** The room state is a single document; every view derives what it may render from the user's access flags rather than duplicating data per role, so the GM's changes show up for every player instantly and consistently.
-- **Offline-first at the table.** The same components run against local state when there's no connection, and the GM can export/import state so a bad venue Wi-Fi never ends a session.
-- Companion print pipeline (separate project): Python/ReportLab generators for a redacted-dossier GM screen, player reference cards, and pre-filled character sheets in the same visual language.
+- **Static effect:** A canvas noise field animates over hidden text. Its intensity changes with the party's distance from the location. I tuned it for phone performance and the CRT appearance.
+- **Shared session state:** Each room uses one state document. Views use the player's access flags to determine which parts to show, while GM changes sync to everyone in the room.
+- **Offline mode:** The same components can use local state without a connection. JSON import and export let the GM save and continue a session offline.
+- **Printed materials:** A separate Python and ReportLab project generates a GM screen, player reference cards, and pre-filled character sheets with the same dossier design.
 
 ## Status
 
 Built January 2026 (~6k lines) and used in live sessions since.
 
-## Process
+## Development
 
-Built solo with Claude Code as a pair-programmer; the setting, mechanics, and art direction are my own campaign material.
+I built the app using Claude Code for coding assistance. The setting, mechanics, and art direction come from my own campaign.
 
 ---
 

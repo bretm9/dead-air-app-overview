@@ -63,7 +63,7 @@ Built January 2026 (~6k lines) and used in live sessions since.
 
 ## Development
 
-I built the app using Claude Code for coding assistance. The setting, mechanics, and art direction come from my own campaign.
+The setting, mechanics, and art direction come from my own campaign.
 
 ---
 
